@@ -4,9 +4,9 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=000000&height=280&section=header&text=GLYPH&fontSize=90&animation=fadeIn&fontAlignY=38&desc=THE%20STUDENT%20OPERATING%20SYSTEM&descAlignY=55&descAlign=62" alt="GLYPH Banner" />
 
   <p>
-    <a href="https://github.com/yourusername/glyph/stargazers"><img src="https://img.shields.io/github/stars/yourusername/glyph?color=10b981&style=for-the-badge&logo=star&labelColor=121212" alt="Stars"/></a>
-    <a href="https://github.com/yourusername/glyph/network/members"><img src="https://img.shields.io/github/forks/yourusername/glyph?color=6366f1&style=for-the-badge&logo=git&labelColor=121212" alt="Forks"/></a>
-    <a href="https://github.com/yourusername/glyph/issues"><img src="https://img.shields.io/github/issues/yourusername/glyph?color=ef4444&style=for-the-badge&logo=github&labelColor=121212" alt="Issues"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/stargazers"><img src="https://img.shields.io/github/stars/yourusername/glyph?color=10b981&style=for-the-badge&logo=star&labelColor=121212" alt="Stars"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/members"><img src="https://img.shields.io/github/forks/yourusername/glyph?color=6366f1&style=for-the-badge&logo=git&labelColor=121212" alt="Forks"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/issues"><img src="https://img.shields.io/github/issues/yourusername/glyph?color=ef4444&style=for-the-badge&logo=github&labelColor=121212" alt="Issues"/></a>
     <img src="https://img.shields.io/badge/Status-BETA%20BUILD-red?style=for-the-badge" alt="Status"/>
   </p>
 </div>
