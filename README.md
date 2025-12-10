@@ -1,12 +1,12 @@
 🌐 GLYPH | THE STUDENT OS: [ ACCESS GRANTED ]
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=000000&height=280&section=header&text=GLYPH&fontSize=90&animation=fadeIn&fontAlignY=38&desc=THE%20STUDENT%20OPERATING%20SYSTEM&descAlignY=55&descAlign=62" alt="GLYPH Banner" />
+  <img src="https://via.placeholder.com/800x150.png?text=GLYPH%20%7C%20THE%20STUDENT%20OS%20%5BACCESS%20GRANTED%5D" alt="GLYPH Banner Placeholder" />
 
   <p>
-    <a href="https://github.com/ERR0R001/Project-GLYPH/stargazers"><img src="https://img.shields.io/github/stars/yourusername/glyph?color=10b981&style=for-the-badge&logo=star&labelColor=121212" alt="Stars"/></a>
-    <a href="https://github.com/ERR0R001/Project-GLYPH/members"><img src="https://img.shields.io/github/forks/yourusername/glyph?color=6366f1&style=for-the-badge&logo=git&labelColor=121212" alt="Forks"/></a>
-    <a href="https://github.com/ERR0R001/Project-GLYPH/issues"><img src="https://img.shields.io/github/issues/yourusername/glyph?color=ef4444&style=for-the-badge&logo=github&labelColor=121212" alt="Issues"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/stargazers"><img src="https://img.shields.io/github/stars/ERR0R001/Project-GLYPH?color=10b981&style=for-the-badge&logo=star&labelColor=121212" alt="Stars"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/network/members"><img src="https://img_shields.io/github/forks/ERR0R001/Project-GLYPH?color=6366f1&style=for-the-badge&logo=git&labelColor=121212" alt="Forks"/></a>
+    <a href="https://github.com/ERR0R001/Project-GLYPH/issues"><img src="https://img.shields.io/github/issues/ERR0R001/Project-GLYPH?color=ef4444&style=for-the-badge&logo=github&labelColor=121212" alt="Issues"/></a>
     <img src="https://img.shields.io/badge/Status-BETA%20BUILD-red?style=for-the-badge" alt="Status"/>
   </p>
 </div>
@@ -60,12 +60,12 @@ This project is built using a modern **Next.js Full-Stack** approach, allowing f
 
 ## ⚖️ LICENSING & OWNERSHIP
 
-This project is protected by **International Copyright Law (Berne Convention)** and is offered under a **Dual-Licensing** model to give you both legal protection and community freedom.
+This project uses the **Open Core** model. The codebase is protected by **International Copyright Law (Berne Convention)** and is offered under the following terms:
 
-**GLYPH** is licensed under the terms of the **GNU General Public License v3.0 (GPLv3)** **OR** the **MIT License**.
+**GLYPH** is licensed under the terms of the **MIT License**.
 
-* **GPLv3 Protection:** Stops commercial entities from taking the code, closing the source, and selling it privately. They **must** keep their derived code open.
-* **MIT Freedom:** Allows students and developers to use the code with minimal restrictions, fostering collaboration.
+* **Free/Beta Core Code (MIT License):** All code currently in this repository (UI, Focus Timer, Dashboard) is licensed under the **MIT License**. This allows maximum community use and contribution.
+* **Future Premium Code (Proprietary):** Features like advanced AI tools and premium resources will be developed under a separate **Proprietary License** and will **not** be open source.
 
 > **Copyright (c) 2025 Khalid Alsaqa. All Rights Reserved.**
 
@@ -81,7 +81,7 @@ This project is protected by **International Copyright Law (Berne Convention)** 
 
 ## 🆘 SUPPORT & FUEL THE ENGINE
 
-Building this OS takes dedication and resources. Your support funds development time and server costs.
+I am building this OS between my own deadlines. Your support funds development time and server costs.
 
 | **PLATFORM** | **SUPPORT OPTION** | **LINK / ADDRESS (Placeholder)** |
 | :--- | :--- | :--- |
