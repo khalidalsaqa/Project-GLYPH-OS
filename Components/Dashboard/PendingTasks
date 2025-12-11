@@ -1,0 +1,44 @@
+import React from 'react';
+import { Card } from '@/components/ui/card';
+import { CalendarDays, AlertCircle } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+
+export default function PendingTasks() {
+  const tasks = [
+    { title: "EE Draft 3 Due", date: "Tomorrow", priority: "high", subject: "Core" },
+    { title: "Chemistry IA Submission", date: "Dec 15", priority: "high", subject: "Chem HL" },
+    { title: "Math AA HL Chapter 4 Quiz", date: "Dec 18", priority: "medium", subject: "Math AA" },
+    { title: "TOK Essay Outline", date: "Dec 20", priority: "medium", subject: "TOK" },
+  ];
+
+  return (
+    <Card className="bg-[#151515] border-white/10 p-6 h-full">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="font-bold text-lg text-white flex items-center gap-2">
+          <CalendarDays className="w-5 h-5 text-[#6366f1]" />
+          Upcoming Deadlines
+        </h3>
+      </div>
+
+      <div className="space-y-3">
+        {tasks.map((task, i) => (
+          <div key={i} className="group p-3 rounded-lg bg-white/5 border border-white/5 hover:border-white/20 transition-all flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className={`w-1.5 h-8 rounded-full ${task.priority === 'high' ? 'bg-red-500' : 'bg-yellow-500'}`} />
+              <div>
+                <div className="text-sm font-medium text-white group-hover:text-[#6366f1] transition-colors">{task.title}</div>
+                <div className="text-xs text-gray-500 font-mono">{task.subject}</div>
+              </div>
+            </div>
+            
+            <div className="text-right">
+              <div className={`text-xs font-bold font-mono ${task.date === 'Tomorrow' ? 'text-red-400' : 'text-gray-400'}`}>
+                {task.date}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
