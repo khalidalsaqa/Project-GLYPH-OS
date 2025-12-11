@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStudy } from '@/components/context/StudyContext';
 import ResourceDirectory from '@/components/resources/ResourceDirectory';
-import FileViewer from '@/components/resources/FileViewer';
+import ResourceFilePreview from '@/components/resources/ResourceFilePreview';
 
 // Mock Data Structure
 const mockStructure = {
@@ -85,7 +85,7 @@ export default function ResourceHub() {
 
         {/* Right Content - 70% */}
         <div className="w-[70%] h-full">
-          <FileViewer file={selectedFile} />
+          <ResourceFilePreview file={selectedFile} />
         </div>
       </div>
     </div>
