@@ -1,0 +1,62 @@
+import React from 'react';
+import { Trophy, Medal, Shield } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Card } from '@/components/ui/card';
+
+export default function Leaderboard() {
+  const users = [
+    { name: "Alex Chen", xp: 12450, rank: 1, avatar: "AC", color: "bg-yellow-500" },
+    { name: "Sarah Miller", xp: 11200, rank: 2, avatar: "SM", color: "bg-gray-400" },
+    { name: "Jordan Lee", xp: 10850, rank: 3, avatar: "JL", color: "bg-orange-600" },
+    { name: "Maria Garcia", xp: 9540, rank: 4, avatar: "MG", color: "bg-purple-500" },
+    { name: "David Kim", xp: 8200, rank: 5, avatar: "DK", color: "bg-green-500" },
+    { name: "Tom Wilson", xp: 7100, rank: 6, avatar: "TW", color: "bg-blue-500" },
+    { name: "Emma Davis", xp: 6800, rank: 7, avatar: "ED", color: "bg-red-500" },
+    { name: "You", xp: 5420, rank: 8, avatar: "ME", color: "bg-indigo-600", isMe: true },
+    { name: "Lucas Brown", xp: 4900, rank: 9, avatar: "LB", color: "bg-teal-500" },
+    { name: "Sophie Clark", xp: 4500, rank: 10, avatar: "SC", color: "bg-pink-500" },
+  ];
+
+  return (
+    <Card className="bg-[#151515] border-white/10 flex flex-col h-full overflow-hidden">
+      <div className="p-4 border-b border-white/10 bg-[#1a1a1a] flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <Shield className="w-5 h-5 text-gray-400" />
+          <h3 className="font-bold text-lg text-white">Silver League</h3>
+        </div>
+        <span className="text-xs text-indigo-400 font-mono font-bold uppercase">Top 10</span>
+      </div>
+
+      <ScrollArea className="flex-1">
+        <div className="divide-y divide-white/5">
+          {users.map((user) => (
+            <div 
+              key={user.rank} 
+              className={`flex items-center gap-4 p-4 transition-colors ${user.isMe ? 'bg-[#6366f1]/20 hover:bg-[#6366f1]/30 border-l-4 border-[#6366f1]' : 'hover:bg-white/5 border-l-4 border-transparent'}`}
+            >
+              <div className={`w-6 font-mono font-bold text-center ${user.rank <= 3 ? 'text-yellow-500' : 'text-gray-500'}`}>
+                {user.rank}
+              </div>
+              
+              <Avatar className="h-10 w-10 border border-white/10">
+                <AvatarFallback className={`${user.color} text-white font-bold text-xs`}>{user.avatar}</AvatarFallback>
+              </Avatar>
+              
+              <div className="flex-1">
+                <div className="font-medium text-white flex items-center gap-2">
+                   {user.name}
+                   {user.isMe && <span className="text-[10px] bg-[#6366f1] text-white px-1.5 py-0.5 rounded uppercase tracking-wider font-bold">You</span>}
+                </div>
+              </div>
+              
+              <div className="text-right">
+                <div className="font-bold font-mono text-indigo-400 text-sm">{user.xp.toLocaleString()} XP</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
+    </Card>
+  );
+}
