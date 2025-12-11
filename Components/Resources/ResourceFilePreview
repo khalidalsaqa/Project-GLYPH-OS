@@ -1,0 +1,92 @@
+import React, { useState } from 'react';
+import { Download, Highlighter, FileText, Lock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+export default function ResourceFilePreview({ file }) {
+  if (!file) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-gray-500 bg-[#0a0a0a]">
+        <FileText className="w-16 h-16 mb-4 opacity-20" />
+        <p className="font-mono text-sm">Select a file to execute preview...</p>
+      </div>
+    );
+  }
+
+  // Mock Content based on the prompt's description
+  const mockContent = `
+IB DIPLOMA PROGRAMME
+SUBJECT: ${file.name.replace('.pdf', '').replace(/_/g, ' ')}
+------------------------------------------------------------
+
+SECTION 4: Stoichiometry
+4.1. Calculations involving Moles
+
+The mole is the unit of amount of substance in the International System of Units (SI).
+One mole contains exactly 6.022 140 76 × 10²³ elementary entities. 
+This number is the fixed numerical value of the Avogadro constant, N_A, when expressed in the unit mol⁻¹.
+
+KEY FORMULAS:
+n = m / M  (moles = mass / Molar Mass)
+n = c × V  (moles = concentration × Volume)
+PV = nRT   (Ideal Gas Law)
+
+EXAMPLE PROBLEM 1:
+Calculate the mass of 0.500 mol of Glucose (C₆H₁₂O₆).
+
+Solution:
+M(C) = 12.01 g/mol
+M(H) = 1.01 g/mol
+M(O) = 16.00 g/mol
+
+M(C₆H₁₂O₆) = (6×12.01) + (12×1.01) + (6×16.00)
+           = 72.06 + 12.12 + 96.00
+           = 180.18 g/mol
+
+m = n × M
+  = 0.500 × 180.18
+  = 90.09 g
+
+------------------------------------------------------------
+[END OF PREVIEW - PAGE 1/14]
+`;
+
+  return (
+    <div className="h-full flex flex-col bg-[#121212] border-l border-white/10">
+      {/* Header Bar */}
+      <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#151515]">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-red-500/10 rounded flex items-center justify-center text-red-500">
+            <FileText className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-white font-mono truncate max-w-[200px]">{file.name}</h3>
+            <p className="text-xs text-gray-500 font-mono">{file.size}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+           <div className="px-2 py-1 rounded bg-[#6366f1]/10 border border-[#6366f1]/20 text-[#6366f1] text-[10px] font-mono font-bold uppercase">
+             Preview Mode
+           </div>
+        </div>
+      </div>
+
+      {/* Content Area */}
+      <ScrollArea className="flex-1 p-6 bg-[#0a0a0a]">
+        <div className="max-w-3xl mx-auto bg-white text-black p-8 shadow-2xl min-h-[600px] font-mono text-sm leading-relaxed whitespace-pre-wrap selection:bg-[#6366f1] selection:text-white">
+          {mockContent}
+        </div>
+      </ScrollArea>
+
+      {/* Action Bar */}
+      <div className="p-4 border-t border-white/10 bg-[#151515] flex justify-between items-center gap-4">
+        <Button variant="outline" className="flex-1 border-white/10 hover:bg-white/5 text-gray-300">
+          <Highlighter className="w-4 h-4 mr-2" /> Annotate
+        </Button>
+        <Button className="flex-1 bg-[#6366f1] hover:bg-[#5558e6] text-white shadow-[0_0_15px_rgba(99,102,241,0.3)]">
+          <Download className="w-4 h-4 mr-2" /> Download
+        </Button>
+      </div>
+    </div>
+  );
+}
