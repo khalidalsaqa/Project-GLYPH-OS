@@ -1,0 +1,187 @@
+import React, { useState } from 'react';
+import { Folder, FileText, ChevronRight, ChevronDown, Download, ExternalLink } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+// Mock Data Structure
+const mockStructure = {
+  name: "ROOT",
+  type: "folder",
+  children: [
+    {
+      name: "IB_DIPLOMA",
+      type: "folder",
+      children: [
+        {
+          name: "Group_4_Sciences",
+          type: "folder",
+          children: [
+            {
+              name: "Physics_HL",
+              type: "folder",
+              children: [
+                { name: "Past_Papers_2024.pdf", type: "file", credit: "PirateIB", size: "2.4 MB" },
+                { name: "Subject_Guide.pdf", type: "file", credit: "Official Source", size: "1.1 MB" },
+                { name: "Data_Booklet.pdf", type: "file", credit: "Official Source", size: "0.8 MB" }
+              ]
+            },
+            {
+              name: "Chemistry_HL",
+              type: "folder",
+              children: [
+                { name: "Stoichiometry_Notes.pdf", type: "file", credit: "RevisionDojo", size: "3.2 MB" }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Group_5_Mathematics",
+          type: "folder",
+          children: [
+             { name: "Math_AA_HL_Formula_Sheet.pdf", type: "file", credit: "Official Source", size: "0.5 MB" }
+          ]
+        },
+        {
+          name: "Core_Components",
+          type: "folder",
+          children: [
+            { name: "EE_Exemplars", type: "folder", children: [
+               { name: "Physics_EE_A_Grade.pdf", type: "file", credit: "Alumni Archive", size: "4.5 MB" }
+            ]},
+            { name: "TOK_Essay_Guidance", type: "folder", children: [] }
+          ]
+        }
+      ]
+    },
+    {
+      name: "AP_COURSES",
+      type: "folder",
+      children: [
+        { name: "AP_Calculus_BC", type: "folder", children: [] }
+      ]
+    }
+  ]
+};
+
+const FileIcon = ({ type }) => {
+  if (type === 'folder') return <Folder className="w-4 h-4 text-indigo-400" />;
+  return <FileText className="w-4 h-4 text-gray-400" />;
+};
+
+const TreeNode = ({ node, level, onSelect }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const hasChildren = node.children && node.children.length > 0;
+
+  const handleClick = (e) => {
+    e.stopPropagation();
+    if (node.type === 'folder') {
+      setIsOpen(!isOpen);
+    } else {
+      onSelect(node);
+    }
+  };
+
+  return (
+    <div>
+      <div 
+        className={`flex items-center gap-2 py-1.5 px-2 hover:bg-white/5 cursor-pointer rounded select-none text-sm font-mono transition-colors ${level === 0 ? 'ml-0' : 'ml-4'}`}
+        onClick={handleClick}
+        style={{ paddingLeft: `${level * 12 + 8}px` }}
+      >
+        <span className="opacity-50 w-4">
+           {node.type === 'folder' && (
+             isOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />
+           )}
+        </span>
+        <FileIcon type={node.type} />
+        <span className={node.type === 'folder' ? 'text-gray-200' : 'text-gray-400'}>{node.name}</span>
+      </div>
+      {isOpen && hasChildren && (
+        <div>
+          {node.children.map((child, i) => (
+            <TreeNode key={i} node={child} level={level + 1} onSelect={onSelect} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default function ResourceExplorer() {
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  return (
+    <div className="flex h-[calc(100vh-140px)] border border-white/10 rounded-xl overflow-hidden bg-[#0a0a0a]">
+      {/* Left Sidebar - File Tree */}
+      <div className="w-[30%] border-r border-white/10 flex flex-col bg-[#121212]">
+        <div className="p-4 border-b border-white/10 bg-[#151515]">
+          <h3 className="font-mono text-sm font-bold text-gray-400 uppercase tracking-wider">Directory</h3>
+        </div>
+        <ScrollArea className="flex-1 p-2">
+          <TreeNode node={mockStructure} level={0} onSelect={setSelectedFile} />
+        </ScrollArea>
+      </div>
+
+      {/* Right Content - Preview */}
+      <div className="flex-1 bg-[#0f0f0f] flex flex-col relative">
+        {selectedFile ? (
+          <>
+            <div className="p-6 border-b border-white/10 flex items-start justify-between bg-[#151515]">
+              <div>
+                <h2 className="text-xl font-bold font-mono text-white mb-2">{selectedFile.name}</h2>
+                <div className="flex items-center gap-3">
+                  <Badge variant="outline" className="font-mono text-xs border-indigo-500/30 text-indigo-400 bg-indigo-500/5">
+                    {selectedFile.size}
+                  </Badge>
+                  <Badge variant="outline" className="font-mono text-xs border-green-500/30 text-green-400 bg-green-500/5">
+                    Source: {selectedFile.credit}
+                  </Badge>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" className="border-white/10 hover:bg-white/5">
+                  <ExternalLink className="w-4 h-4 mr-2" /> Open
+                </Button>
+                <Button size="sm" className="bg-indigo-600 hover:bg-indigo-500">
+                  <Download className="w-4 h-4 mr-2" /> Download
+                </Button>
+              </div>
+            </div>
+            
+            <div className="flex-1 flex items-center justify-center p-8 bg-[#0a0a0a]">
+              {/* Mock PDF Viewer */}
+              <div className="w-full max-w-3xl h-full bg-white rounded shadow-xl overflow-hidden relative group">
+                <div className="absolute inset-0 bg-gray-100 flex flex-col">
+                  {/* Mock Page Content */}
+                  <div className="p-12 space-y-6 opacity-30 pointer-events-none select-none">
+                    <div className="h-8 bg-black w-3/4 mb-8"></div>
+                    <div className="h-4 bg-gray-800 w-full"></div>
+                    <div className="h-4 bg-gray-800 w-full"></div>
+                    <div className="h-4 bg-gray-800 w-5/6"></div>
+                    <div className="h-32 bg-gray-300 w-full rounded mt-8"></div>
+                    <div className="h-4 bg-gray-800 w-full mt-8"></div>
+                    <div className="h-4 bg-gray-800 w-full"></div>
+                  </div>
+                  
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center">
+                      <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                      <p className="text-gray-500 font-mono">Preview not available in demo mode</p>
+                      <Button variant="link" className="text-indigo-500 mt-2">Download to view full content</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center text-gray-500">
+            <Folder className="w-16 h-16 mb-4 opacity-20" />
+            <p className="font-mono text-sm">Select a file from the directory to preview</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
