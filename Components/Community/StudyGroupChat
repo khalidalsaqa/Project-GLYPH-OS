@@ -1,0 +1,78 @@
+import React from 'react';
+import { Card } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { MessageSquare, MoreVertical, Send } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+
+export default function StudyGroupChat() {
+  return (
+    <Card className="bg-[#151515] border-white/10 flex flex-col h-full overflow-hidden">
+      <div className="p-4 border-b border-white/10 bg-[#1a1a1a] flex justify-between items-center">
+        <div>
+          <h3 className="font-bold text-lg text-white">IB Math AA HL Study Group</h3>
+          <p className="text-xs text-green-500 font-mono">● 12 Online</p>
+        </div>
+        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
+          <MoreVertical className="w-5 h-5" />
+        </Button>
+      </div>
+      
+      <ScrollArea className="flex-1 p-4 bg-[#0f0f0f]">
+        <div className="space-y-6">
+          <div className="flex gap-3">
+            <Avatar className="w-8 h-8 mt-1"><AvatarFallback className="bg-blue-600 text-xs">JD</AvatarFallback></Avatar>
+            <div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-white">John Doe</span>
+                <span className="text-[10px] text-gray-500">10:42 AM</span>
+              </div>
+              <p className="text-sm text-gray-300 bg-[#1a1a1a] p-3 rounded-r-xl rounded-bl-xl mt-1 border border-white/5">
+                Anyone have good notes for the Calculus Option? Specifically Maclaurin series?
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 flex-row-reverse">
+            <Avatar className="w-8 h-8 mt-1"><AvatarFallback className="bg-[#6366f1] text-xs">ME</AvatarFallback></Avatar>
+            <div className="text-right">
+              <div className="flex items-baseline gap-2 justify-end">
+                <span className="text-[10px] text-gray-500">10:44 AM</span>
+                <span className="text-sm font-bold text-white">You</span>
+              </div>
+              <p className="text-sm text-white bg-[#6366f1] p-3 rounded-l-xl rounded-br-xl mt-1 text-left">
+                Check the Resource Hub, I just uploaded a summary PDF under Group 5.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <Avatar className="w-8 h-8 mt-1"><AvatarFallback className="bg-green-600 text-xs">SK</AvatarFallback></Avatar>
+            <div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-white">Sarah K.</span>
+                <span className="text-[10px] text-gray-500">10:45 AM</span>
+              </div>
+              <p className="text-sm text-gray-300 bg-[#1a1a1a] p-3 rounded-r-xl rounded-bl-xl mt-1 border border-white/5">
+                Lifesaver! Thanks. Also, are we still meeting for the Past Paper drill tonight?
+              </p>
+            </div>
+          </div>
+        </div>
+      </ScrollArea>
+
+      <div className="p-4 bg-[#1a1a1a] border-t border-white/10">
+        <div className="flex gap-2">
+          <Input 
+            placeholder="Message group..." 
+            className="bg-black/20 border-white/10 text-white placeholder:text-gray-600 focus-visible:ring-indigo-500" 
+          />
+          <Button size="icon" className="bg-[#6366f1] hover:bg-[#5558e6] text-white">
+            <Send className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
+}
