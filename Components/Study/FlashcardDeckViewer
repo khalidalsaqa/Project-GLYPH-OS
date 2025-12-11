@@ -1,0 +1,101 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Repeat, RotateCcw } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+export default function FlashcardDeckViewer({ cards, onReset }) {
+  const [currentCardIndex, setCurrentCardIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  const nextCard = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCurrentCardIndex((prev) => (prev + 1) % cards.length);
+    }, 200);
+  };
+
+  const prevCard = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCurrentCardIndex((prev) => (prev - 1 + cards.length) % cards.length);
+    }, 200);
+  };
+
+  const currentCard = cards[currentCardIndex];
+
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center relative w-full h-full">
+      {/* Top Controls */}
+      <div className="absolute top-0 right-0 z-10">
+         <Button variant="ghost" onClick={onReset} className="text-xs text-gray-500 hover:text-white">
+           <Repeat className="w-3 h-3 mr-1" /> New Deck
+         </Button>
+      </div>
+
+      {/* Progress Indicator */}
+      <div className="absolute top-0 left-0 z-10">
+        <span className="text-xs font-mono font-bold text-[#10b981] bg-[#10b981]/10 px-3 py-1 rounded-full border border-[#10b981]/20">
+          Card {currentCardIndex + 1} of {cards.length}
+        </span>
+      </div>
+
+      {/* Flashcard Container */}
+      <div className="relative w-full max-w-lg aspect-[3/2] cursor-pointer perspective-1000 my-8" onClick={() => setIsFlipped(!isFlipped)}>
+        <motion.div
+          initial={false}
+          animate={{ rotateY: isFlipped ? 180 : 0 }}
+          transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+          className="w-full h-full relative preserve-3d"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {/* Front */}
+          <Card className="absolute inset-0 backface-hidden bg-[#1e1e1e] border-t-2 border-t-[#6366f1] border-b-0 border-x-0 border-white/5 flex flex-col items-center justify-center p-8 text-center shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
+            <h3 className="text-xl font-medium leading-relaxed text-white">{currentCard.q}</h3>
+            <div className="absolute bottom-6 flex items-center gap-2 text-xs text-gray-500 font-mono">
+              <RotateCcw className="w-3 h-3" /> Click to flip
+            </div>
+          </Card>
+
+          {/* Back */}
+          <Card 
+            className="absolute inset-0 backface-hidden bg-[#151515] border-t-2 border-t-[#10b981] border-b-0 border-x-0 border-white/5 flex flex-col items-center justify-center p-8 text-center shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
+            style={{ transform: 'rotateY(180deg)' }}
+          >
+            <div className="w-full h-full flex items-center justify-center">
+               <p className="text-lg text-gray-200 leading-relaxed">{currentCard.a}</p>
+            </div>
+          </Card>
+        </motion.div>
+      </div>
+
+      {/* Navigation Controls */}
+      <div className="flex gap-6 items-center">
+        <Button 
+          variant="outline" 
+          size="icon" 
+          onClick={(e) => { e.stopPropagation(); prevCard(); }} 
+          className="w-12 h-12 rounded-full border-white/10 bg-[#151515] hover:bg-white/5 hover:border-[#10b981]/50 text-gray-400 hover:text-[#10b981] transition-all"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </Button>
+        
+        <div className="h-1 w-24 bg-white/5 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-[#10b981] transition-all duration-300"
+            style={{ width: `${((currentCardIndex + 1) / cards.length) * 100}%` }}
+          />
+        </div>
+
+        <Button 
+          variant="outline" 
+          size="icon" 
+          onClick={(e) => { e.stopPropagation(); nextCard(); }} 
+          className="w-12 h-12 rounded-full border-white/10 bg-[#151515] hover:bg-white/5 hover:border-[#10b981]/50 text-gray-400 hover:text-[#10b981] transition-all"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </Button>
+      </div>
+    </div>
+  );
+}
