@@ -1,0 +1,191 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Play, Pause, RotateCcw, Flame } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { base44 } from '@/api/base44Client';
+import { toast } from 'sonner';
+
+export default function FocusTimer({ profile, onSessionComplete }) {
+  const [isActive, setIsActive] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(25 * 60); // 25 minutes
+  const [selectedSubject, setSelectedSubject] = useState('');
+  const [sessionDuration, setSessionDuration] = useState(25);
+  
+  const timerRef = useRef(null);
+
+  const subjects = [
+    "Math AA HL", "Physics HL", "Computer Science HL", 
+    "Economics SL", "English A LL SL", "French B SL",
+    "Calculus AB", "Biology", "Chemistry", "History"
+  ];
+
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const toggleTimer = () => {
+    if (!selectedSubject) {
+      toast.error("Please select a subject first");
+      return;
+    }
+    setIsActive(!isActive);
+  };
+
+  const resetTimer = () => {
+    setIsActive(false);
+    setTimeLeft(sessionDuration * 60);
+  };
+
+  const handleDurationChange = (mins) => {
+    setSessionDuration(mins);
+    setTimeLeft(mins * 60);
+    setIsActive(false);
+  };
+
+  useEffect(() => {
+    if (isActive && timeLeft > 0) {
+      timerRef.current = setInterval(() => {
+        setTimeLeft((prev) => prev - 1);
+      }, 1000);
+    } else if (timeLeft === 0 && isActive) {
+      // Timer finished
+      clearInterval(timerRef.current);
+      setIsActive(false);
+      handleComplete();
+    }
+    return () => clearInterval(timerRef.current);
+  }, [isActive, timeLeft]);
+
+  const handleComplete = async () => {
+    const xpEarned = sessionDuration * 4; // 100 XP for 25 mins roughly
+    
+    // Play sound or notification here
+    toast.success(`Session Complete! +${xpEarned} XP`);
+
+    // Log session
+    try {
+      await base44.entities.StudySession.create({
+        subject: selectedSubject,
+        curriculum: profile?.curriculum || 'Unknown',
+        duration_minutes: sessionDuration,
+        xp_earned: xpEarned,
+        date: new Date().toISOString().split('T')[0],
+        session_type: 'focus'
+      });
+      
+      if (onSessionComplete) onSessionComplete(xpEarned);
+      
+    } catch (error) {
+      console.error("Failed to log session", error);
+    }
+  };
+
+  // Calculate circle progress
+  const radius = 120;
+  const circumference = 2 * Math.PI * radius;
+  const progress = timeLeft / (sessionDuration * 60);
+  const dashoffset = circumference * (1 - progress);
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className="w-full max-w-xs mb-8">
+        <label className="text-sm text-gray-400 mb-2 block font-mono">Select Subject Protocol</label>
+        <Select value={selectedSubject} onValueChange={setSelectedSubject} disabled={isActive}>
+          <SelectTrigger className="bg-white/5 border-white/10 text-white font-mono">
+            <SelectValue placeholder="Select Subject..." />
+          </SelectTrigger>
+          <SelectContent className="bg-[#1a1a1a] border-white/10 text-white">
+            {subjects.map(s => (
+              <SelectItem key={s} value={s} className="font-mono focus:bg-white/10">{s}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="relative mb-8 group">
+        {/* Glow Effect */}
+        <div className={`absolute inset-0 rounded-full blur-3xl transition-opacity duration-1000 ${isActive ? 'bg-indigo-600/30 opacity-100' : 'opacity-0'}`} />
+        
+        <svg className="transform -rotate-90 w-72 h-72 relative z-10">
+          <circle
+            cx="144"
+            cy="144"
+            r={radius}
+            stroke="#1f2937"
+            strokeWidth="8"
+            fill="transparent"
+          />
+          <circle
+            cx="144"
+            cy="144"
+            r={radius}
+            stroke={isActive ? "#6366f1" : "#10b981"}
+            strokeWidth="8"
+            fill="transparent"
+            strokeDasharray={circumference}
+            strokeDashoffset={dashoffset}
+            strokeLinecap="round"
+            className="transition-all duration-1000 ease-linear"
+          />
+        </svg>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+          <div className="text-5xl font-mono font-bold tracking-tighter tabular-nums">
+            {formatTime(timeLeft)}
+          </div>
+          <div className="text-xs text-gray-500 mt-2 font-mono uppercase tracking-widest">
+            {isActive ? 'System Active' : 'System Idle'}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4">
+        {!isActive ? (
+          <Button 
+            onClick={toggleTimer}
+            size="lg"
+            className="rounded-full w-16 h-16 bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+          >
+            <Play className="w-6 h-6 fill-current" />
+          </Button>
+        ) : (
+          <Button 
+            onClick={toggleTimer}
+            size="lg"
+            className="rounded-full w-16 h-16 bg-yellow-600 hover:bg-yellow-500"
+          >
+            <Pause className="w-6 h-6 fill-current" />
+          </Button>
+        )}
+        
+        <Button 
+          variant="outline" 
+          size="icon" 
+          onClick={resetTimer}
+          className="rounded-full w-12 h-12 border-white/10 hover:bg-white/5"
+        >
+          <RotateCcw className="w-4 h-4 text-gray-400" />
+        </Button>
+      </div>
+
+      <div className="mt-8 flex gap-2">
+        {[25, 45, 60].map(mins => (
+          <button
+            key={mins}
+            onClick={() => handleDurationChange(mins)}
+            disabled={isActive}
+            className={`px-4 py-2 rounded-lg text-sm font-mono border transition-all ${
+              sessionDuration === mins 
+                ? 'border-indigo-500 text-indigo-400 bg-indigo-500/10' 
+                : 'border-white/10 text-gray-500 hover:bg-white/5'
+            }`}
+          >
+            {mins}m
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
