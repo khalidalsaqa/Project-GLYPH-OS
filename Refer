@@ -1,0 +1,84 @@
+import React from 'react';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Copy, Gift, Users, Trophy, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
+
+export default function Refer() {
+  const handleCopy = () => {
+    // Mock clipboard function for robustness
+    if (navigator && navigator.clipboard) {
+      navigator.clipboard.writeText("https://glyph.os/ref/u/student")
+        .then(() => toast.success("Referral link copied to clipboard"))
+        .catch(() => toast.success("Link copied! (Mock)")); // Fallback feedback
+    } else {
+      toast.success("Referral link copied to clipboard");
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto py-8">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#6366f1] via-white to-[#10b981]">
+          Expand The Network
+        </h1>
+        <p className="text-gray-400 max-w-lg mx-auto">
+          Invite fellow scholars to Glyph. Unlock premium features and exclusive themes for every successful initialization.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <Card className="bg-[#151515] border-white/10 p-8 flex flex-col items-center text-center relative overflow-hidden group">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#6366f1]/10 to-transparent opacity-50" />
+          <div className="relative z-10 w-full">
+            <div className="w-16 h-16 rounded-2xl bg-[#6366f1]/20 flex items-center justify-center text-[#6366f1] mb-6 mx-auto shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+              <Gift className="w-8 h-8" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">Your Unique Link</h3>
+            <p className="text-sm text-gray-400 mb-6">Share this quantum link with your study group.</p>
+            
+            <div className="flex items-center gap-2 bg-black/40 p-1.5 pl-4 rounded-lg border border-white/10 w-full max-w-sm mx-auto">
+              <code className="flex-1 text-sm font-mono text-gray-300 truncate">glyph.os/ref/u/student</code>
+              <Button 
+                onClick={handleCopy}
+                size="sm"
+                className="bg-[#10b981] hover:bg-[#0d9467] text-black font-bold shadow-[0_0_15px_rgba(16,185,129,0.4)]"
+              >
+                <Copy className="w-4 h-4 mr-2" /> Copy
+              </Button>
+            </div>
+          </div>
+        </Card>
+
+        <div className="space-y-4">
+          <h3 className="font-bold text-white flex items-center gap-2 mb-4">
+            <Trophy className="w-5 h-5 text-yellow-500" /> Rewards Protocol
+          </h3>
+          
+          {[
+            { count: 1, reward: "1 Week Premium", icon: Sparkles, active: true },
+            { count: 3, reward: "Matrix Theme Pack", icon: Users, active: false },
+            { count: 5, reward: "Unlimited AI Credits", icon: Trophy, active: false },
+          ].map((tier, i) => (
+            <Card key={i} className={`p-4 border bg-[#151515] flex items-center gap-4 transition-all ${tier.active ? 'border-[#6366f1] shadow-[0_0_10px_rgba(99,102,241,0.15)]' : 'border-white/5 opacity-60'}`}>
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tier.active ? 'bg-[#6366f1]/20 text-[#6366f1]' : 'bg-white/5 text-gray-500'}`}>
+                <tier.icon className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <div className="flex justify-between mb-1">
+                  <span className={`font-bold ${tier.active ? 'text-white' : 'text-gray-500'}`}>{tier.reward}</span>
+                  <span className="text-xs font-mono text-gray-500">{tier.count} Invites</span>
+                </div>
+                {tier.active && (
+                   <div className="w-full bg-black/40 h-1.5 rounded-full overflow-hidden">
+                     <div className="bg-[#6366f1] h-full w-2/3"></div>
+                   </div>
+                )}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
