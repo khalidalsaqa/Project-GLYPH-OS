@@ -1,0 +1,35 @@
+{
+  "name": "StudentProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "curriculum": {
+      "type": "string",
+      "enum": [
+        "IB Diploma",
+        "IGCSE",
+        "A-Levels",
+        "AP"
+      ],
+      "description": "The selected Operating System/Curriculum"
+    },
+    "streak": {
+      "type": "number",
+      "default": 0
+    },
+    "total_xp": {
+      "type": "number",
+      "default": 0
+    },
+    "level": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "user_email",
+    "curriculum"
+  ]
+}
