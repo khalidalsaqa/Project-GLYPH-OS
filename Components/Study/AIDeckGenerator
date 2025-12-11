@@ -1,0 +1,85 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Upload, Sparkles, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import FlashcardDeckViewer from '@/components/study/FlashcardDeckViewer';
+
+export default function AIDeckGenerator() {
+  const [file, setFile] = useState(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [cards, setCards] = useState([]);
+
+  // Mock data generator
+  const generateCards = () => {
+    setIsGenerating(true);
+    setTimeout(() => {
+      setCards([
+        { q: "Explain the Haber Process equation.", a: "N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (Requires high pressure/temp and an iron catalyst)." },
+        { q: "What is the mitochondria?", a: "The powerhouse of the cell, responsible for generating ATP through cellular respiration." },
+        { q: "Explain Newton's Second Law.", a: "Force equals mass times acceleration (F=ma). It defines the relationship between an object's mass, its acceleration, and the applied force." },
+        { q: "Define 'Metaphor'.", a: "A figure of speech in which a word or phrase is applied to an object or action to which it is not literally applicable." },
+        { q: "What is the derivative of x^2?", a: "2x" },
+        { q: "Capital of France?", a: "Paris" }
+      ]);
+      setIsGenerating(false);
+    }, 2000);
+  };
+
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setFile(e.target.files[0]);
+    }
+  };
+
+  return (
+    <div className="h-full flex flex-col">
+      {!cards.length ? (
+        <div className="flex-1 flex flex-col items-center justify-center p-8 border-2 border-dashed border-white/10 rounded-xl bg-white/5">
+          <div className="w-16 h-16 bg-indigo-500/10 rounded-full flex items-center justify-center mb-4">
+            <Upload className="w-8 h-8 text-indigo-400" />
+          </div>
+          <h3 className="text-xl font-bold mb-2">Upload Source Material</h3>
+          <p className="text-gray-400 text-center max-w-md mb-6">
+            Upload your PDF notes or textbooks. Our AI will extract key concepts and generate a flashcard deck instantly.
+          </p>
+          
+          <div className="flex gap-4 items-center">
+            <Input 
+              type="file" 
+              className="hidden" 
+              id="file-upload"
+              onChange={handleFileChange}
+            />
+            <label 
+              htmlFor="file-upload"
+              className="cursor-pointer px-4 py-2 bg-white/10 hover:bg-white/20 rounded-md text-sm font-medium transition-colors border border-white/10"
+            >
+              {file ? file.name : "Select File"}
+            </label>
+            
+            <Button 
+              onClick={generateCards}
+              disabled={!file || isGenerating}
+              className="bg-indigo-600 hover:bg-indigo-500 text-white"
+            >
+              {isGenerating ? (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Generate Deck
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <FlashcardDeckViewer cards={cards} onReset={() => setCards([])} />
+      )}
+    </div>
+  );
+}
