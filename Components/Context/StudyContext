@@ -1,0 +1,78 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { base44 } from '@/api/base44Client';
+import { getWrappedStats } from '@/components/context/wrappedDataProcessor';
+import { createPageUrl } from '@/utils';
+
+const StudyContext = createContext();
+
+export const useStudy = () => {
+  const context = useContext(StudyContext);
+  if (!context) {
+    throw new Error('useStudy must be used within a StudyProvider');
+  }
+  return context;
+};
+
+export const StudyProvider = ({ children }) => {
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState(null);
+  const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
+  const [stats, setStats] = useState({
+    currentStreak: 0,
+    totalXP: 0,
+    level: 1,
+    topSubject: 'Undecided'
+  });
+  
+  // New Wrapped Stats State
+  const [wrappedStats, setWrappedStats] = useState({
+    totalRevisionMinutes: 0,
+    procrastinationCount: 0,
+    topSubject: 'Undecided',
+    topTool: 'None'
+  });
+
+  const refreshData = async () => {
+    setLoading(true);
+    try {
+      const user = await base44.auth.me();
+      if (!user && !isAuthenticated) {
+        setLoading(false);
+        return;
+      }
+      
+      setIsAuthenticated(true);
+
+      // Fetch Profile
+      const profiles = await base44.entities.StudentProfile.list({ user_email: user.email });
+      if (profiles.length > 0) {
+        setProfile(profiles[0]);
+        setStats(prev => ({
+          ...prev,
+          currentStreak: profiles[0].streak || 0,
+          totalXP: profiles[0].total_xp || 0,
+          level: profiles[0].level || 1,
+          topSubject: profiles[0].curriculum // Initial fallback
+        }));
+      }
+
+      // Fetch Sessions
+      const allSessions = await base44.entities.StudySession.list({}, { created_date: -1 }, 100); 
+      setSessions(allSessions);
+
+      // Process Wrapped Data
+      const processedStats = getWrappedStats(allSessions);
+      setWrappedStats(processedStats);
+
+      // Update Basic Stats (Top Subject override if data exists)
+      if (allSessions.length > 0) {
+        setStats(prev => ({ ...prev, topSubject: processedStats.topSubject }));
+      }
+
+    } catch (error) {
+      console.error("Failed to fetch study data", error);
+ 
