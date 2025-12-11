@@ -90,4 +90,7 @@ export default function StudyMode() {
             </Card>
           </TabsContent>
         </div>
- 
+      </Tabs>
+    </div>
+  );
+}
