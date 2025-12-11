@@ -1,0 +1,97 @@
+import React, { useState, useEffect } from 'react';
+import { Mic, Square, FileText, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+export default function AudioTranscriber() {
+  const [isRecording, setIsRecording] = useState(false);
+  const [transcript, setTranscript] = useState(null);
+  const [status, setStatus] = useState('idle'); // idle, recording, processing, done
+
+  const toggleRecording = () => {
+    if (isRecording) {
+      // Stop recording
+      setIsRecording(false);
+      setStatus('processing');
+      // Mock processing delay
+      setTimeout(() => {
+        setTranscript([
+          "• The professor discussed the implications of Quantum Entanglement.",
+          "• Key concept: 'Spooky action at a distance' (Einstein).",
+          "• Bell's Theorem proves that no local hidden variable theory can reproduce all predictions of quantum mechanics.",
+          "• Upcoming assignment due next Tuesday: Read Chapter 4.",
+          "• Remember to review the double-slit experiment results."
+        ]);
+        setStatus('done');
+      }, 3000);
+    } else {
+      // Start recording
+      setIsRecording(true);
+      setStatus('recording');
+      setTranscript(null);
+    }
+  };
+
+  return (
+    <div className="h-full flex flex-col">
+      <div className="flex-none mb-6 text-center">
+        <h3 className="text-lg font-bold mb-2">Lecture Transcriber</h3>
+        <p className="text-sm text-gray-400">Record your classes and get instant bullet-point summaries.</p>
+      </div>
+
+      <div className="flex-1 flex flex-col items-center justify-center min-h-[200px]">
+        {status === 'done' ? (
+          <div className="w-full h-full bg-[#151515] rounded-xl border border-white/10 p-4 relative overflow-hidden">
+             <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
+               <div className="flex items-center gap-2 text-green-400">
+                 <FileText className="w-4 h-4" />
+                 <span className="text-xs font-mono font-bold">TRANSCRIPT_GENERATED_SUCCESSFULLY</span>
+               </div>
+               <Button variant="ghost" size="sm" onClick={() => setStatus('idle')} className="h-6 text-xs">Reset</Button>
+             </div>
+             <ScrollArea className="h-[200px] w-full pr-4">
+               <div className="space-y-3">
+                 {transcript.map((line, i) => (
+                   <p key={i} className="text-sm font-mono text-gray-300 leading-relaxed">{line}</p>
+                 ))}
+               </div>
+             </ScrollArea>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center">
+             <div className="relative">
+               {isRecording && (
+                 <span className="absolute inset-0 rounded-full animate-ping bg-red-500/20"></span>
+               )}
+               <Button 
+                 onClick={toggleRecording}
+                 disabled={status === 'processing'}
+                 className={`w-24 h-24 rounded-full flex items-center justify-center transition-all ${
+                   isRecording 
+                    ? 'bg-red-500 hover:bg-red-600 shadow-[0_0_30px_rgba(239,68,68,0.4)]' 
+                    : status === 'processing'
+                      ? 'bg-gray-700'
+                      : 'bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_30px_rgba(99,102,241,0.2)]'
+                 }`}
+               >
+                 {status === 'processing' ? (
+                   <Loader2 className="w-8 h-8 animate-spin text-white" />
+                 ) : isRecording ? (
+                   <Square className="w-8 h-8 fill-white text-white" />
+                 ) : (
+                   <Mic className="w-8 h-8 text-white" />
+                 )}
+               </Button>
+             </div>
+             
+             <div className="mt-6 text-center font-mono text-sm">
+               {status === 'idle' && <span className="text-gray-500">Ready to Record</span>}
+               {status === 'recording' && <span className="text-red-400 animate-pulse">Recording Lecture...</span>}
+               {status === 'processing' && <span className="text-indigo-400">Processing Audio via Neural Engine...</span>}
+             </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
