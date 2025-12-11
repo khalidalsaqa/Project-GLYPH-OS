@@ -1,0 +1,226 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Share2, Clock, CalendarDays, BrainCircuit, AlertCircle, Quote } from 'lucide-react';
+import CountUp from 'react-countup';
+import { Button } from '@/components/ui/button';
+import { useStudy } from '@/components/context/StudyContext';
+import html2canvas from 'html2canvas';
+
+// --- Scene Components (Refined) ---
+
+const Scene = ({ children, className, isActive }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.95 }}
+    animate={{ opacity: 1, scale: 1 }}
+    exit={{ opacity: 0, scale: 1.05 }}
+    transition={{ duration: 0.5 }}
+    className={`absolute inset-0 flex flex-col items-center justify-center p-8 text-center ${className}`}
+  >
+    {children}
+  </motion.div>
+);
+
+const ProcrastinationScene = ({ count }) => (
+  <Scene className="bg-[#0f0f0f]">
+    <div className="mb-8 relative">
+      <div className="absolute inset-0 bg-red-500/20 blur-3xl rounded-full" />
+      <Clock className="w-24 h-24 text-red-500 relative z-10" />
+    </div>
+    <h2 className="text-2xl font-bold text-gray-300 mb-4">The Night Owl</h2>
+    <div className="text-6xl font-black text-white font-mono mb-2">
+      <CountUp end={count} duration={2} />
+    </div>
+    <p className="text-red-400 font-medium">Late Night Sessions</p>
+    <p className="text-gray-500 mt-8 max-w-md text-sm">
+      You burned the midnight oil frequently this year. 
+      Creativity peaks at night, but don't forget to sleep.
+    </p>
+  </Scene>
+);
+
+const ToolsScene = ({ topTool }) => (
+  <Scene className="bg-[#121212]">
+    <div className="mb-8 relative">
+      <div className="absolute inset-0 bg-[#6366f1]/20 blur-3xl rounded-full" />
+      <BrainCircuit className="w-24 h-24 text-[#6366f1] relative z-10" />
+    </div>
+    <h2 className="text-2xl font-bold text-gray-300 mb-6">Your Weapon of Choice</h2>
+    <div className="text-5xl font-black text-white mb-4">
+      {topTool}
+    </div>
+    <p className="text-[#6366f1] font-medium">Most Used Subject</p>
+  </Scene>
+);
+
+const RevisionScene = ({ minutes }) => (
+  <Scene className="bg-[#0a0a0a]">
+    <div className="mb-8 relative">
+      <div className="absolute inset-0 bg-[#10b981]/20 blur-3xl rounded-full" />
+      <CalendarDays className="w-24 h-24 text-[#10b981] relative z-10" />
+    </div>
+    <h2 className="text-2xl font-bold text-gray-300 mb-4">Total Focus Time</h2>
+    <div className="text-6xl font-black text-white font-mono mb-2">
+      <CountUp end={minutes} duration={2.5} separator="," />
+    </div>
+    <p className="text-[#10b981] font-medium">Minutes Logged</p>
+    <div className="mt-8 p-4 bg-white/5 rounded-lg border border-white/10">
+      <p className="text-gray-400 text-sm">That's approximately {(minutes / 60).toFixed(1)} hours of pure dedication.</p>
+    </div>
+  </Scene>
+);
+
+const QuoteScene = () => (
+  <Scene className="bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f]">
+    <Quote className="w-16 h-16 text-gray-600 mb-6 opacity-50" />
+    <blockquote className="text-3xl font-bold text-white mb-8 italic leading-relaxed max-w-2xl">
+      "Success is the sum of small efforts, repeated day in and day out."
+    </blockquote>
+    <cite className="text-[#6366f1] font-mono not-italic">- Robert Collier</cite>
+  </Scene>
+);
+
+const SummaryScene = ({ stats, onClose }) => {
+  const cardRef = useRef(null);
+
+  const handleShare = async () => {
+    if (cardRef.current) {
+      const canvas = await html2canvas(cardRef.current);
+      const dataUrl = canvas.toDataURL("image/png");
+      const link = document.createElement('a');
+      link.download = 'glyph-wrapped-2025.png';
+      link.href = dataUrl;
+      link.click();
+    }
+  };
+
+  return (
+    <Scene className="bg-[#050505]">
+      <div ref={cardRef} className="bg-[#151515] border border-white/10 p-8 rounded-2xl max-w-sm w-full shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#6366f1] via-[#10b981] to-[#6366f1]" />
+        
+        <div className="flex justify-between items-center mb-8">
+           <h1 className="text-2xl font-bold text-white tracking-tight">GLYPH <span className="text-[#6366f1]">WRAPPED</span></h1>
+           <span className="font-mono text-xs text-gray-500">2025</span>
+        </div>
+
+        <div className="space-y-6 mb-8">
+          <div className="flex justify-between items-end border-b border-white/10 pb-2">
+             <span className="text-gray-400 text-sm">Total Minutes</span>
+             <span className="text-xl font-bold text-white font-mono">{stats.totalRevisionMinutes.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between items-end border-b border-white/10 pb-2">
+             <span className="text-gray-400 text-sm">Top Subject</span>
+             <span className="text-xl font-bold text-[#6366f1]">{stats.topSubject}</span>
+          </div>
+          <div className="flex justify-between items-end border-b border-white/10 pb-2">
+             <span className="text-gray-400 text-sm">Late Nights</span>
+             <span className="text-xl font-bold text-red-400 font-mono">{stats.procrastinationCount}</span>
+          </div>
+          <div className="flex justify-between items-end border-b border-white/10 pb-2">
+             <span className="text-gray-400 text-sm">Focus Style</span>
+             <span className="text-xl font-bold text-[#10b981]">Deep Worker</span>
+          </div>
+        </div>
+
+        <div className="text-center">
+           <p className="text-[10px] text-gray-600 font-mono uppercase tracking-widest">Generated by Glyph OS</p>
+        </div>
+      </div>
+
+      <div className="flex gap-4 mt-8">
+        <Button onClick={handleShare} className="bg-[#6366f1] hover:bg-[#5558e6] text-white">
+          <Share2 className="w-4 h-4 mr-2" /> Share Card
+        </Button>
+        <Button variant="outline" onClick={onClose} className="border-white/10 text-white hover:bg-white/10">
+          Close
+        </Button>
+      </div>
+    </Scene>
+  );
+};
+
+// --- Main Player Component ---
+
+export default function WrappedPlayer({ onClose }) {
+  const { wrappedStats } = useStudy();
+  const [currentScene, setCurrentScene] = useState(0);
+  const totalScenes = 5;
+  const autoAdvanceRef = useRef(null);
+
+  // Scene definitions
+  const scenes = [
+    { component: <ProcrastinationScene count={wrappedStats.procrastinationCount} />, label: "The Night Owl" },
+    { component: <ToolsScene topTool={wrappedStats.topSubject} />, label: "Top Subject" },
+    { component: <RevisionScene minutes={wrappedStats.totalRevisionMinutes} />, label: "Focus Time" },
+    { component: <QuoteScene />, label: "Wisdom" },
+    { component: <SummaryScene stats={wrappedStats} onClose={onClose} />, label: "Summary" }
+  ];
+
+  // Auto-advance logic
+  useEffect(() => {
+    if (currentScene < totalScenes - 1) {
+      autoAdvanceRef.current = setTimeout(() => {
+        setCurrentScene(prev => prev + 1);
+      }, 5000); // 5 seconds per scene
+    }
+    return () => clearTimeout(autoAdvanceRef.current);
+  }, [currentScene]);
+
+  // Handle manual navigation
+  const jumpToScene = (index) => {
+    if (index <= currentScene) {
+      clearTimeout(autoAdvanceRef.current);
+      setCurrentScene(index);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black flex flex-col">
+      {/* Top Navigation Bar */}
+      <div className="absolute top-0 left-0 w-full z-50 p-6 flex flex-col gap-2 bg-gradient-to-b from-black/80 to-transparent">
+        <div className="flex justify-between items-center w-full max-w-3xl mx-auto">
+           {/* Progress Indicators */}
+           <div className="flex-1 flex gap-2 mx-4">
+             {scenes.map((_, i) => (
+               <button
+                 key={i}
+                 onClick={() => jumpToScene(i)}
+                 disabled={i > currentScene} // Only allow jumping back
+                 className={`h-1 rounded-full flex-1 transition-all duration-300 ${
+                   i === currentScene ? 'bg-white' : i < currentScene ? 'bg-white/40 hover:bg-white/60 cursor-pointer' : 'bg-white/10 cursor-default'
+                 }`}
+               />
+             ))}
+           </div>
+           
+           <button onClick={onClose} className="text-white/50 hover:text-white transition-colors">
+             <X className="w-6 h-6" />
+           </button>
+        </div>
+        
+        {/* Stage Label */}
+        <div className="text-center">
+          <span className="text-xs font-mono text-gray-400 font-bold uppercase tracking-wider">
+            {scenes[currentScene].label}
+          </span>
+        </div>
+      </div>
+
+      {/* Scene Render */}
+      <div className="flex-1 relative overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentScene}
+            className="w-full h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {scenes[currentScene].component}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
