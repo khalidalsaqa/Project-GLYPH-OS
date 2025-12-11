@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { BrainCircuit, ArrowRight, Lock } from 'lucide-react';
+import { createPageUrl } from '@/utils';
+import { useStudy } from '@/components/context/StudyContext';
+
+export default function SignIn() {
+  const navigate = useNavigate();
+  const { login } = useStudy();
+  const [isLogin, setIsLogin] = useState(true);
+  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    // Mock Authentication Flow
+    setTimeout(() => {
+      setLoading(false);
+      login(); // Context handles redirect
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] relative overflow-hidden font-sans text-white">
+      {/* Background Elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,0.15),transparent_70%)]" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#6366f1] to-transparent opacity-50" />
+
+      <div className="w-full max-w-md p-8 relative z-10">
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-12 h-12 rounded bg-indigo-500 flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(99,102,241,0.5)]">
+            <span className="font-bold text-2xl">G</span>
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight mb-2">GLYPH OS</h1>
+          <p className="text-gray-400 text-sm font-mono">Student Operating System v1.0</p>
+        </div>
+
+        <div className="bg-[#121212] border border-white/10 rounded-xl p-8 shadow-2xl backdrop-blur-sm">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label className="text-xs font-mono text-gray-400 uppercase">Email Identity</label>
+              <div className="relative">
+                 <Input 
+                   type="email" 
+                   placeholder="student@glyph.os"
+                   className="bg-black/40 border-white/10 focus:border-[#6366f1] focus:ring-[#6366f1]/20 font-mono text-sm pl-10 h-11 transition-all duration-300"
+                   value={formData.email}
+                   onChange={e => setFormData({...formData, email: e.target.value})}
+                   required
+                 />
+                 <BrainCircuit className="w-4 h-4 text-gray-500 absolute left-3 top-3.5" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-mono text-gray-400 uppercase">Passcode</label>
+              <div className="relative">
+                 <Input 
+                   type="password" 
+                   placeholder="••••••••"
+                   className="bg-black/40 border-white/10 focus:border-[#6366f1] focus:ring-[#6366f1]/20 font-mono text-sm pl-10 h-11 transition-all duration-300"
+                   value={formData.password}
+                   onChange={e => setFormData({...formData, password: e.target.value})}
+                   required
+                 />
+                 <Lock className="w-4 h-4 text-gray-500 absolute left-3 top-3.5" />
+              </div>
+            </div>
+
+            <Button 
+              type="submit" 
+              className="w-full bg-[#6366f1] hover:bg-[#5558e6] text-white h-11 font-medium shadow-[0_0_15px_rgba(99,102,241,0.3)]"
+              disabled={loading}
+            >
+              {loading ? (
+                <span className="font-mono animate-pulse">AUTHENTICATING...</span>
+              ) : (
+                <span className="flex items-center">
+                  {isLogin ? 'Initialize Session' : 'Create Identity'} <ArrowRight className="w-4 h-4 ml-2" />
+                </span>
+              )}
+            </Button>
+          </form>
+
+          <div className="mt-6 text-center">
+            <button 
+              onClick={() => setIsLogin(!isLogin)}
+              className="text-xs text-gray-500 hover:text-[#10b981] transition-colors font-mono"
+            >
+              {isLogin ? "No identity found? Register Protocol" : "Already registered? Login"}
+            </button>
+          </div>
+        </div>
+        
+        <div className="mt-8 text-center">
+          <p className="text-[10px] text-gray-600 font-mono">SECURED BY BASE44 INFRASTRUCTURE</p>
+        </div>
+      </div>
+    </div>
+  );
+}
