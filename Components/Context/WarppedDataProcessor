@@ -1,0 +1,56 @@
+import moment from 'moment';
+
+export const getWrappedStats = (sessionsArray) => {
+  if (!sessionsArray || sessionsArray.length === 0) {
+    return {
+      totalRevisionMinutes: 0,
+      procrastinationCount: 0,
+      topSubject: 'Undecided',
+      topTool: 'None'
+    };
+  }
+
+  let totalRevisionMinutes = 0;
+  let procrastinationCount = 0;
+  const subjectCounts = {};
+  const toolCounts = {};
+
+  sessionsArray.forEach(session => {
+    // 1. Total Minutes
+    const duration = session.duration_minutes || 0;
+    totalRevisionMinutes += duration;
+
+    // 2. Procrastination (after 22:00)
+    if (session.created_date) {
+      const hour = moment(session.created_date).hour();
+      if (hour >= 22 || hour < 4) { // 10 PM to 4 AM
+        procrastinationCount++;
+      }
+    }
+
+    // 3. Top Subject
+    if (session.subject) {
+      subjectCounts[session.subject] = (subjectCounts[session.subject] || 0) + duration;
+    }
+
+    // 4. Top Tool (using session_type or subject if tool not explicit)
+    if (session.subject) {
+      toolCounts[session.subject] = (toolCounts[session.subject] || 0) + 1;
+    }
+  });
+
+  // Determine Top Subject (by duration)
+  const topSubjectEntry = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1])[0];
+  const topSubject = topSubjectEntry ? topSubjectEntry[0] : 'Undecided';
+
+  // Determine Top Tool (by count)
+  const topToolEntry = Object.entries(toolCounts).sort((a, b) => b[1] - a[1])[0];
+  const topTool = topToolEntry ? topToolEntry[0] : 'None';
+
+  return {
+    totalRevisionMinutes,
+    procrastinationCount,
+    topSubject,
+    topTool
+  };
+};
