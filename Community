@@ -1,0 +1,91 @@
+import React from 'react';
+import Leaderboard from '@/components/community/Leaderboard';
+import StudyGroupChat from '@/components/community/StudyGroupChat';
+import { Button } from '@/components/ui/button';
+import { Users, Search } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+
+export default function Community() {
+  return (
+    <div className="h-[calc(100vh-120px)] flex flex-col gap-6">
+      <div className="flex justify-between items-center flex-none">
+        <div>
+           <h1 className="text-3xl font-bold">Community</h1>
+           <p className="text-gray-400">Compete with scholars and join study circles.</p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" className="border-white/10 hover:bg-white/5">Find Group</Button>
+          <Button className="bg-[#6366f1] hover:bg-[#5558e6] text-white">
+            <Users className="w-4 h-4 mr-2" /> Create Circle
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 min-h-0">
+        {/* Leaderboard Column */}
+        <div className="lg:col-span-1 h-full min-h-[400px]">
+          <Leaderboard />
+        </div>
+
+        {/* Chat / Groups Column */}
+        <div className="lg:col-span-2 h-full flex flex-col gap-6">
+          {/* Active Groups Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+             <Card className="p-4 bg-[#151515] border-white/10 hover:border-[#6366f1]/50 transition-colors cursor-pointer group">
+               <div className="flex justify-between items-start mb-4">
+                 <div className="flex items-center gap-3">
+                   <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
+                     <Users className="w-5 h-5" />
+                   </div>
+                   <div>
+                     <h3 className="font-bold text-white">IB Survivors 2025</h3>
+                     <p className="text-xs text-gray-500">24 Members • Online</p>
+                   </div>
+                 </div>
+                 <div className="px-2 py-1 rounded bg-[#10b981]/10 text-[#10b981] text-xs font-mono font-bold">ACTIVE</div>
+               </div>
+               <p className="text-sm text-gray-400 mb-4">Focus group for upcoming Mocks. Pomodoro sessions every evening.</p>
+               <div className="flex -space-x-2">
+                 {[1,2,3,4].map(i => (
+                   <Avatar key={i} className="w-6 h-6 border border-[#151515]">
+                     <AvatarFallback className="bg-gray-700 text-[10px] text-white">U{i}</AvatarFallback>
+                   </Avatar>
+                 ))}
+                 <div className="w-6 h-6 rounded-full bg-gray-800 border border-[#151515] flex items-center justify-center text-[10px] text-gray-400">+20</div>
+               </div>
+             </Card>
+
+             <Card className="p-4 bg-[#151515] border-white/10 hover:border-[#6366f1]/50 transition-colors cursor-pointer group">
+               <div className="flex justify-between items-start mb-4">
+                 <div className="flex items-center gap-3">
+                   <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+                     <Users className="w-5 h-5" />
+                   </div>
+                   <div>
+                     <h3 className="font-bold text-white">Physics HL Help</h3>
+                     <p className="text-xs text-gray-500">156 Members</p>
+                   </div>
+                 </div>
+               </div>
+               <p className="text-sm text-gray-400 mb-4">Discussion and resource sharing for Physics HL.</p>
+               <div className="flex -space-x-2">
+                 {[1,2,3,4].map(i => (
+                   <Avatar key={i} className="w-6 h-6 border border-[#151515]">
+                     <AvatarFallback className="bg-gray-700 text-[10px] text-white">U{i}</AvatarFallback>
+                   </Avatar>
+                 ))}
+                 <div className="w-6 h-6 rounded-full bg-gray-800 border border-[#151515] flex items-center justify-center text-[10px] text-gray-400">+150</div>
+               </div>
+             </Card>
+          </div>
+
+          {/* Chat Component */}
+          <div className="flex-1 min-h-[300px]">
+            <StudyGroupChat />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
