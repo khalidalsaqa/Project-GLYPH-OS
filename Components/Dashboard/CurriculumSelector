@@ -1,0 +1,94 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { CheckCircle2, Terminal } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
+
+export default function CurriculumSelector({ onComplete }) {
+  const [selected, setSelected] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const options = [
+    { id: 'IB Diploma', label: 'IB Diploma', desc: 'International Baccalaureate' },
+    { id: 'IGCSE', label: 'IGCSE', desc: 'Cambridge International' },
+    { id: 'A-Levels', label: 'A-Levels', desc: 'Advanced Level' },
+    { id: 'AP', label: 'AP', desc: 'Advanced Placement' },
+  ];
+
+  const handleSubmit = async () => {
+    if (!selected) return;
+    setIsSubmitting(true);
+    try {
+      const user = await base44.auth.me();
+      if (user) {
+        const newProfile = await base44.entities.StudentProfile.create({
+          user_email: user.email,
+          curriculum: selected,
+          streak: 0,
+          total_xp: 0,
+          level: 1
+        });
+        // Pass the created profile back to update context immediately
+        onComplete(newProfile); 
+      }
+    } catch (error) {
+      console.error("Failed to save profile", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full max-w-2xl bg-[#121212] border border-white/10 rounded-2xl shadow-2xl p-8 overflow-hidden relative"
+      >
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-green-500" />
+        
+        <div className="mb-8 text-center">
+          <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/10">
+            <Terminal className="w-8 h-8 text-indigo-400" />
+          </div>
+          <h2 className="text-3xl font-bold text-white mb-2">Initialize Operating System</h2>
+          <p className="text-gray-400">Select your academic curriculum to configure GLYPH.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          {options.map((opt) => (
+            <div
+              key={opt.id}
+              onClick={() => setSelected(opt.id)}
+              className={`cursor-pointer relative p-4 rounded-xl border-2 transition-all duration-200 group ${
+                selected === opt.id 
+                  ? 'border-indigo-500 bg-indigo-500/10' 
+                  : 'border-white/5 bg-white/5 hover:border-white/20 hover:bg-white/10'
+              }`}
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className={`font-mono font-bold ${selected === opt.id ? 'text-indigo-400' : 'text-gray-300'}`}>
+                  {opt.label}
+                </span>
+                {selected === opt.id && (
+                  <CheckCircle2 className="w-5 h-5 text-indigo-500" />
+                )}
+              </div>
+              <p className="text-sm text-gray-500 group-hover:text-gray-400">{opt.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-end">
+          <Button 
+            onClick={handleSubmit} 
+            disabled={!selected || isSubmitting}
+            className="bg-indigo-600 hover:bg-indigo-500 text-white min-w-[150px]"
+          >
+            {isSubmitting ? 'Initializing...' : 'Confirm Selection'}
+          </Button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
