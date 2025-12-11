@@ -1,0 +1,56 @@
+import React from 'react';
+import { Card } from '@/components/ui/card';
+import { Zap, CheckCircle2, Circle } from 'lucide-react';
+
+export default function DailyQuests() {
+  const quests = [
+    { title: "Complete 30 minutes of Focus Time", current: 15, total: 30, xp: 20 },
+    { title: "Generate 1 new AI Flashcard deck", current: 0, total: 1, xp: 50 },
+    { title: "Review 5 sessions from Focus Log", current: 3, total: 5, xp: 15 },
+  ];
+
+  return (
+    <Card className="bg-[#151515] border-white/10 p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="font-bold text-lg text-white flex items-center gap-2">
+          <Zap className="w-5 h-5 text-yellow-500" />
+          Daily Quests
+        </h3>
+        <span className="text-xs text-gray-400 font-mono">Resets in 4h</span>
+      </div>
+
+      <div className="space-y-6">
+        {quests.map((quest, i) => {
+          const progress = (quest.current / quest.total) * 100;
+          return (
+            <div key={i} className="space-y-2">
+              <div className="flex justify-between items-start">
+                <div className="flex items-center gap-2">
+                  {progress >= 100 ? (
+                    <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-gray-600" />
+                  )}
+                  <span className={`text-sm font-medium ${progress >= 100 ? 'text-gray-500 line-through' : 'text-gray-200'}`}>
+                    {quest.title}
+                  </span>
+                </div>
+                <span className="text-xs font-bold text-yellow-500 font-mono">+{quest.xp} XP</span>
+              </div>
+              
+              <div className="h-2.5 w-full bg-black/40 rounded-full overflow-hidden border border-white/5">
+                <div 
+                  className="h-full bg-[#10b981] transition-all duration-500 ease-out"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <div className="text-[10px] text-gray-500 font-mono text-right">
+                {quest.current} / {quest.total}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
