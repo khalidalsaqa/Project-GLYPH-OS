@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+import { useStudy } from '@/components/context/StudyContext';
+import ResourceDirectory from '@/components/resources/ResourceDirectory';
+import FileViewer from '@/components/resources/FileViewer';
+
+// Mock Data Structure
+const mockStructure = {
+  name: "ROOT",
+  type: "folder",
+  children: [
+    {
+      name: "IB_DIPLOMA",
+      type: "folder",
+      children: [
+        {
+          name: "Group_4_Sciences",
+          type: "folder",
+          children: [
+            {
+              name: "Physics_HL",
+              type: "folder",
+              children: [
+                { name: "Past_Papers_2024.pdf", type: "file", credit: "PirateIB", size: "2.4 MB" },
+                { name: "Subject_Guide.pdf", type: "file", credit: "Official Source", size: "1.1 MB" },
+                { name: "Data_Booklet.pdf", type: "file", credit: "Official Source", size: "0.8 MB" }
+              ]
+            },
+            {
+              name: "Chemistry_HL",
+              type: "folder",
+              children: [
+                { name: "Stoichiometry_Notes.pdf", type: "file", credit: "RevisionDojo", size: "3.2 MB" }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Group_5_Mathematics",
+          type: "folder",
+          children: [
+             { name: "Math_AA_HL_Formula_Sheet.pdf", type: "file", credit: "Official Source", size: "0.5 MB" }
+          ]
+        },
+        {
+          name: "Core_Components",
+          type: "folder",
+          children: [
+            { name: "EE_Exemplars", type: "folder", children: [
+               { name: "Physics_EE_A_Grade.pdf", type: "file", credit: "Alumni Archive", size: "4.5 MB" }
+            ]},
+            { name: "TOK_Essay_Guidance", type: "folder", children: [] }
+          ]
+        }
+      ]
+    },
+    {
+      name: "AP_COURSES",
+      type: "folder",
+      children: [
+        { name: "AP_Calculus_BC", type: "folder", children: [] }
+      ]
+    }
+  ]
+};
+
+export default function ResourceHub() {
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  return (
+    <div className="space-y-6 h-[calc(100vh-100px)] flex flex-col">
+      <div className="flex-none">
+        <h1 className="text-3xl font-bold mb-2">Resource Hub</h1>
+        <p className="text-gray-400">Access your centralized library of knowledge.</p>
+      </div>
+      
+      <div className="flex-1 min-h-0 border border-white/10 rounded-xl overflow-hidden bg-[#0a0a0a] flex">
+        {/* Left Sidebar - 30% */}
+        <div className="w-[30%] border-r border-white/10 h-full">
+          <ResourceDirectory 
+            structure={mockStructure} 
+            onFileSelect={setSelectedFile}
+            selectedFile={selectedFile}
+          />
+        </div>
+
+        {/* Right Content - 70% */}
+        <div className="w-[70%] h-full">
+          <FileViewer file={selectedFile} />
+        </div>
+      </div>
+    </div>
+  );
+}
