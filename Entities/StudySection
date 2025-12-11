@@ -1,0 +1,35 @@
+{
+  "name": "StudySession",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string"
+    },
+    "curriculum": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "xp_earned": {
+      "type": "number"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "session_type": {
+      "type": "string",
+      "enum": [
+        "focus",
+        "flashcards",
+        "lecture"
+      ],
+      "default": "focus"
+    }
+  },
+  "required": [
+    "subject",
+    "duration_minutes"
+  ]
+}
