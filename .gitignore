@@ -2,52 +2,84 @@
 # Dependencies
 node_modules/
 
-# Build outputs
-dist/
-build/
-.next/
-out/
-
-# Environment variables
+# Environment
 .env
 .env.local
 .env.*
 
-# IDE files
+# Editors
 .vscode/
-.idea/
-*.swp
-*.swo
+
+# Build artifacts
+dist/
+build/
+target/
 
 # Logs
 *.log
 
 # Temporary files
 *.tmp
+*.swp
 
-# Python cache (if any Python files exist in the project)
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Coverage reports
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+.gradle/
+
+# C/C++
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+
+# Coverage
 coverage/
 htmlcov/
 .coverage
 
-# TypeScript/JavaScript build artifacts
-*.tsbuildinfo
-*.js.map
-*.jsx.map
-*.ts.map
-
-# Database files (if any exist)
-*.db
-*.sqlite
-*.sqlite3
-
-# OS generated files
+# OS
 .DS_Store
 Thumbs.db
+
+# MyPy
+.mypy_cache/
+
+# Pytest
+.pytest_cache/
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
 ```

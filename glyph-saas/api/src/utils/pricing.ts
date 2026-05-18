@@ -2,7 +2,8 @@ export const PRICING_TIERS = {
   free: {
     name: 'Free',
     price: 0,
-    stripePriceId: null,
+    stripeMonthlyPriceId: null,
+    stripeYearlyPriceId: null,
     features: {
       aiMessagesPerDay: 20,
       maxFlashcards: 100,
@@ -70,18 +71,33 @@ export const PRICING_TIERS = {
 } as const;
 
 export type TierName = keyof typeof PRICING_TIERS;
-export type TierFeatures = typeof PRICING_TIERS[TierName]['features'];
+export type TierFeatures = (typeof PRICING_TIERS)[TierName]['features'];
 
+/**
+ * Get features for a specific tier
+ */
 export function getTierFeatures(tier: TierName): TierFeatures {
   return PRICING_TIERS[tier].features;
 }
 
+/**
+ * Check if a feature limit is exceeded
+ * @param tier - The subscription tier
+ * @param feature - The feature to check
+ * @param currentValue - Current usage value
+ * @returns true if within limit, false if exceeded
+ */
 export function checkFeatureLimit(
   tier: TierName,
   feature: keyof TierFeatures,
   currentValue: number
 ): boolean {
-  const limit = PRICING_TIERS[tier].features[feature] as number;
+  const limit = PRICING_TIERS[tier].features[feature] as number | undefined;
+  
+  // Feature doesn't exist for this tier
+  if (limit === undefined) {
+    return false;
+  }
   
   // -1 means unlimited
   if (limit === -1) {
@@ -89,4 +105,36 @@ export function checkFeatureLimit(
   }
   
   return currentValue < limit;
+}
+
+/**
+ * Get remaining usage for a feature
+ * @param tier - The subscription tier
+ * @param feature - The feature to check
+ * @param currentValue - Current usage value
+ * @returns Remaining count or -1 for unlimited
+ */
+export function getRemainingUsage(
+  tier: TierName,
+  feature: keyof TierFeatures,
+  currentValue: number
+): number {
+  const limit = PRICING_TIERS[tier].features[feature] as number | undefined;
+  
+  if (limit === undefined || limit === -1) {
+    return -1; // Unlimited
+  }
+  
+  return Math.max(0, limit - currentValue);
+}
+
+/**
+ * Check if a boolean feature is enabled for a tier
+ */
+export function isFeatureEnabled(
+  tier: TierName,
+  feature: keyof TierFeatures
+): boolean {
+  const value = PRICING_TIERS[tier].features[feature];
+  return value === true;
 }

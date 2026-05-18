@@ -1,4 +1,5 @@
 import { pgTable, uuid, text, timestamp, integer, decimal, boolean, jsonb, index } from 'drizzle-orm/pg-core';
+import type { InferSelectModel } from 'drizzle-orm';
 
 // Users table (mirrored from Clerk)
 export const users = pgTable('users', {
@@ -233,3 +234,19 @@ export const knowledgeEdges = pgTable('knowledge_edges', {
   sourceNodeIdx: index('knowledge_edges_source_node_idx').on(table.sourceNodeId),
   targetNodeIdx: index('knowledge_edges_target_node_idx').on(table.targetNodeId),
 }));
+
+// Type exports for application use
+export type User = InferSelectModel<typeof users>;
+export type Subscription = InferSelectModel<typeof subscriptions>;
+export type UsageTracking = InferSelectModel<typeof usageTracking>;
+export type Note = InferSelectModel<typeof notes>;
+export type NoteFolder = InferSelectModel<typeof noteFolders>;
+export type Flashcard = InferSelectModel<typeof flashcards>;
+export type FlashcardDeck = InferSelectModel<typeof flashcardDecks>;
+export type Document = InferSelectModel<typeof documents>;
+export type AiConversation = InferSelectModel<typeof aiConversations>;
+export type StudyPlan = InferSelectModel<typeof studyPlans>;
+export type FocusSession = InferSelectModel<typeof focusSessions>;
+export type AnalyticsEvent = InferSelectModel<typeof analyticsEvents>;
+export type KnowledgeNode = InferSelectModel<typeof knowledgeNodes>;
+export type KnowledgeEdge = InferSelectModel<typeof knowledgeEdges>;
