@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 15;
+  --background-end-rgb: 20, 20, 30;
+  
+  /* GLYPH Design System - Cyber Nostalgia */
+  --glyph-primary: #6366f1;
+  --glyph-primary-glow: rgba(99, 102, 241, 0.5);
+  --glyph-secondary: #a855f7;
+  --glyph-accent: #06b6d4;
+  --glyph-success: #10b981;
+  --glyph-warning: #f59e0b;
+  --glyph-error: #ef4444;
+  
+  --glyph-surface: rgba(30, 30, 40, 0.6);
+  --glyph-surface-hover: rgba(40, 40, 55, 0.8);
+  --glyph-border: rgba(255, 255, 255, 0.1);
+  --glyph-border-hover: rgba(255, 255, 255, 0.2);
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--background-start-rgb)),
+      rgb(var(--background-end-rgb))
+    );
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glyph-card {
+    @apply bg-[var(--glyph-surface)] backdrop-blur-xl border border-[var(--glyph-border)] rounded-2xl p-6 transition-all duration-300 hover:border-[var(--glyph-border-hover)] hover:bg-[var(--glyph-surface-hover)];
+  }
+  
+  .glyph-button {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95;
+  }
+  
+  .glyph-button-primary {
+    @apply glyph-button bg-gradient-to-r from-[var(--glyph-primary)] to-[var(--glyph-secondary)] text-white shadow-lg shadow-[var(--glyph-primary-glow)] hover:shadow-xl hover:shadow-[var(--glyph-primary-glow)];
+  }
+  
+  .glyph-button-secondary {
+    @apply glyph-button bg-white/10 text-white border border-white/20 hover:bg-white/20;
+  }
+  
+  .glyph-input {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[var(--glyph-primary)] focus:border-transparent transition-all duration-300;
+  }
+  
+  .glyph-gradient-text {
+    @apply bg-gradient-to-r from-[var(--glyph-primary)] via-[var(--glyph-secondary)] to-[var(--glyph-accent)] bg-clip-text text-transparent;
+  }
+  
+  .glyph-glow {
+    @apply relative;
+  }
+  
+  .glyph-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-[var(--glyph-primary)] to-[var(--glyph-secondary)] blur-2xl opacity-30 -z-10 rounded-full;
+  }
+}
+
+@layer utilities {
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
