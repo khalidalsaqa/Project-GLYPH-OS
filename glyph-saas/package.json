@@ -1,0 +1,32 @@
+{
+  "name": "glyph-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GLYPH - Unified Learning Intelligence System",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "cd web && npm run dev",
+    "dev:api": "cd api && npm run dev",
+    "build": "npm run build:web && npm run build:api",
+    "build:web": "cd web && npm run build",
+    "build:api": "cd api && npm run build",
+    "start": "npm run start:web && npm run start:api",
+    "start:web": "cd web && npm run start",
+    "start:api": "cd api && npm run start",
+    "lint": "eslint . --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "test": "vitest",
+    "db:migrate": "cd api && npm run db:migrate",
+    "db:seed": "cd api && npm run db:seed"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

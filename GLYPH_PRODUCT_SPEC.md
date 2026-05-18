@@ -68,7 +68,7 @@ GLYPH is a unified learning intelligence system merging AI tutoring, study autom
 | **Payments** | Stripe | Industry standard, subscriptions, webhooks |
 | **Email** | Resend | Developer-friendly, reliable delivery |
 | **Monitoring** | Sentry + PostHog | Error tracking + product analytics |
-| **Deployment** | Vercel (Web) + Railway (API) | Optimal performance, easy scaling |
+| **Deployment** | Vercel (Web + API) | Unified deployment, edge functions, optimal performance |
 
 ---
 
@@ -482,10 +482,22 @@ const PRICING_TIERS = {
   team: {
     name: 'Team',
     price: 29.99, // per user/month
-    stripePriceId: 'price_team',
+    stripeMonthlyPriceId: 'price_team_monthly',
+    stripeYearlyPriceId: 'price_team_yearly',
     minSeats: 5,
     features: {
-      ...pro.features,
+      aiMessagesPerDay: -1, // unlimited
+      maxFlashcards: -1, // unlimited
+      maxDocuments: 500,
+      maxStorageMB: 51200, // 50 GB
+      basicAnalytics: true,
+      advancedAnalytics: true,
+      knowledgeGraph: true,
+      smartScheduling: true,
+      priorityProcessing: true,
+      exportTools: true,
+      multiDeviceSync: true,
+      apiAccess: true,
       classroomDashboard: true,
       assignmentDistribution: true,
       teacherAnalytics: true,
@@ -1238,11 +1250,12 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
-      - uses: superfly/flyctl-actions@v1
+      - uses: amondnet/vercel-action@v25
         with:
-          args: "deploy --remote-only"
-        env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_API_PROJECT_ID }}
+          working-directory: './api'
           
   run-migrations:
     needs: deploy-api
